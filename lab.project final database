@@ -1,0 +1,331 @@
+LAB1:
+CREATE DATABASE:
+CREATE DATABASE project;
+
+TABLE NAMES:
+
+  1. CREATE TABLE doctor(doctor_id int,doctor_name varchar(30),doctor_address varchar (30),doctor_pho varchar(11));
+  
+  2.CREATE TABLE donor(donor_id int,donor_name varchar(30),donor_pho varchar(11),donor_dob varchar(30), donor_address varchar (30),
+    donor_gender varchar(30), blood_p varchar(30), IC varchar(30),doctor_id int);
+
+  3. CREATE TABLE  blood_bank(bloodb_id int, bloodb_name varchar(30),bloodb_address varchar(30)); 
+
+  4.  CREATE TABLE  blood(blood_type varchar(30), donor_id int, bloodb_id int); 
+
+  5. CREATE TABLE  patient(patient_id int, patient_name varchar(30),patient_Phone varchar(30),hospital_address varchar(30), patient_address varchar(30)); 
+
+  6. CREATE TABLE  blood_delivery(bloodb_id int, patient_id int);
+
+INSERT TABLE:
+
+
+1 DOCTOR:
+
+  INSERT INTO doctor(doctor_id,doctor_name,doctor_address,doctor_pho)
+  VALUES
+(1,'joy','rajoir',017111111112),
+(2,'joya','rajoira',01711111113),
+(3,'Joyb','rajoirb',01711111114),
+(4,'Joyc','rajoirc',01711111115),
+(5,'Joyd','rajoird',01711111116),
+(6,'joye','rajoire',01711111117),
+(7,'joyf','rajoirf',01711111118);
+
+   
+
+
+2 DONOR:
+
+   INSERT INTO donor (donor_id,donor_name,donor_pho,donor_dob,donor_address,donor_gender,blood_p,doctor_id)
+   VALUES 
+(01,'rahim', 01788888001,'1-1-2000','mirpur-10', 'male','90/60 mmhg',1),
+(02,'rahima', 01788888002,'1-2-2000','mirpur-1', 'female','110/71 mmhg',2),
+(03,'kahim', 01788888003,'1-3-2000','mirpur-2', 'male','91/63mmhg',3),
+(04,'hemas', 01788888004,'1-4-2000','mirpur-12', 'male','90/60 mmhg',4),
+(05,'hahim', 01788888005,'1-5-2000','mirpur-18', 'male','120/80 mmhg',5),
+(06,'rahima', 01788888006,'1-6-2000','mirpur-2', 'female','90/60 mmhg',6),
+(07,'johahim', 01788888007,'1-7-2000','mirpur-11', 'male','111/88 mmhg',7);
+
+
+3.BLOOD_BANK:
+INSERT INTO blood_bank(bloodb_id,bloodb_name,bloodb_address)
+ VALUES
+(100,'aibank','khulna'),
+(101,'bibank','dhaka'),
+(102,'cibank','madaripur'),
+(103,'dibank','mostapur'),
+(104,'eibank','josor'),
+(105,'fibank','vola'),
+(106,'gibank','rampur');
+
+
+4.BLOOD:
+
+ INSERT INTO blood(blood_type,donor_id,bloodb_id)
+ VALUES
+('A+',01,100),
+('AB+',02,101),
+('O+',03,102),
+('B+',04,103),
+('A-',05,104),
+('AB-',06,105),
+('O-',07,106);
+
+
+5.PATIENT:
+
+ INSERT INTO patient(patient_id,patient_name,patient_Phone,hospital_address,patient_address)
+ VALUES 
+(21101,'aijoy',01500000001,'foridpur','gopalgong'),
+(21102,'bijoy',01500000002,'rampur','selyte'),
+(21103,'cijoy',01500000003,'modupur','samgao'),
+(21104,'dijoy',01500000004,'mirpur','samoli'),
+(21105,'eijoy',01500000005,'foridpur','gopalgong'),
+(21106,'fijoy',01500000006,'madaripur','mostapur'),
+(21107,'gijoy',01500000007,'foridpur','gopalgong');
+
+
+6. BLOOD_DELIVARY:
+INSERT INTO blood_delivery(bloodb_id,patient_id) 
+  VALUES
+(100,21101),
+(101,21102),
+(102,21103),
+(103,21104),
+(104,21105),
+(105,21106),
+(106,21107);
+
+
+
+
+
+LAT-2:
+
+ 1) CREATE DATABASE projectjoy
+  
+TABLE NAMES:
+
+1.CREATE TABLE doctor(doctor_id int PRIMARY KEY ,doctor_name varchar(30),doctor_address varchar (30),doctor_pho varchar(11));
+
+2.CREATE TABLE donor(donor_id int PRIMARY KEY,donor_name varchar(30),donor_pho varchar(11),donor_dob varchar(30), donor_address varchar (30),
+    donor_gender varchar(30), blood_p varchar(30), IC varchar(30),doctor_id int NOT NULL,FOREIGN KEY(doctor_id) REFERENCES doctor(doctor_id));
+
+3.CREATE TABLE  blood_bank(bloodb_id int PRIMARY KEY, bloodb_name varchar(30),bloodb_address varchar(30)); 
+
+4. CREATE TABLE  blood(blood_type varchar(30), donor_id int NOT NULL, bloodb_id int NOT NULL,
+   FOREIGN KEY(donor_id) REFERENCES donor(donor_id),FOREIGN KEY(bloodb_id) REFERENCES blood_bank (bloodb_id)); 
+
+5.CREATE TABLE  patient(patient_id int PRIMARY KEY , patient_name varchar(30),patient_Phone varchar(30),hospital_address varchar(30),
+   patient_address varchar(30)); 
+
+6. CREATE TABLE  blood_delivery(bloodb_id int NOT NULL, patient_id int NOT NULL,
+   FOREIGN KEY(bloodb_id) REFERENCES blood_bank (bloodb_id),FOREIGN KEY(patient_id) REFERENCES patient (patient_id));
+
+
+INSERT TABLE:
+
+
+1 DOCTOR:
+
+  INSERT INTO doctor(doctor_id,doctor_name,doctor_address,doctor_pho)
+  VALUES
+(1,'joy','rajoir',017111111112),
+(2,'joya','rajoira',01711111113),
+(3,'Joyb','rajoirb',01711111114),
+(4,'Joyc','rajoirc',01711111115),
+(5,'Joyd','rajoird',01711111116),
+(6,'joye','rajoire',01711111117),
+(7,'joyf','rajoirf',01711111118);
+
+   
+
+
+2 DONOR:
+
+   INSERT INTO donor (donor_id,donor_name,donor_pho,donor_dob,donor_address,donor_gender,blood_p,doctor_id)
+   VALUES 
+(01,'rahim', 01788888001,'1-1-2000','mirpur-10', 'male','90/60 mmhg',1),
+(02,'rahima', 01788888002,'1-2-2000','mirpur-1', 'female','110/71 mmhg',2),
+(03,'kahim', 01788888003,'1-3-2000','mirpur-2', 'male','91/63mmhg',3),
+(04,'hemas', 01788888004,'1-4-2000','mirpur-12', 'male','90/60 mmhg',4),
+(05,'hahim', 01788888005,'1-5-2000','mirpur-18', 'male','120/80 mmhg',5),
+(06,'rahima', 01788888006,'1-6-2000','mirpur-2', 'female','90/60 mmhg',6),
+(07,'johahim', 01788888007,'1-7-2000','mirpur-11', 'male','111/88 mmhg',7);
+
+
+3.BLOOD_BANK:
+INSERT INTO blood_bank(bloodb_id,bloodb_name,bloodb_address)
+ VALUES
+(100,'aibank','khulna'),
+(101,'bibank','dhaka'),
+(102,'cibank','madaripur'),
+(103,'dibank','mostapur'),
+(104,'eibank','josor'),
+(105,'fibank','vola'),
+(106,'gibank','rampur');
+
+
+4.BLOOD:
+
+ INSERT INTO blood(blood_type,donor_id,bloodb_id)
+ VALUES
+('A+',01,100),
+('AB+',02,101),
+('O+',03,102),
+('B+',04,103),
+('A-',05,104),
+('AB-',06,105),
+('O-',07,106);
+
+5.PATIENT:
+
+ INSERT INTO patient(patient_id,patient_name,patient_Phone,hospital_address,patient_address)
+ VALUES 
+(21101,'aijoy',01500000001,'foridpur','gopalgong'),
+(21102,'bijoy',01500000002,'rampur','selyte'),
+(21103,'cijoy',01500000003,'modupur','samgao'),
+(21104,'dijoy',01500000004,'mirpur','samoli'),
+(21105,'eijoy',01500000005,'foridpur','gopalgong'),
+(21106,'fijoy',01500000006,'madaripur','mostapur'),
+(21107,'gijoy',01500000007,'foridpur','gopalgong');
+
+
+6. BLOOD_DELIVARY:
+INSERT INTO blood_delivery(bloodb_id,patient_id) 
+  VALUES
+(100,21101),
+(101,21102),
+(102,21103),
+(103,21104),
+(104,21105),
+(105,21106),
+(106,21107);
+
+
+LAB-3:
+
+
+1*Table modification using alter table*:
+
+##Add an attributes/column:
+
+ 1.doctor table:
+  ALTER TABLE doctor ADD COLUMN gender varchar(100);
+  
+ 2.donor table:
+  ALTER TABLE donor ADD COLUMN donor_age int;
+ 
+ 3.blood_bank table:
+  ALTER TABLE blood_bank ADD COLUMN bd_age int;
+ 
+ 4. blood table:
+   ALTER TABLE blood  ADD COLUMN blood_wight varchar(30);
+  
+ 5.patient table:
+   ALTER TABLE patient  ADD COLUMN patient_wight varchar(30);
+  
+ 6.blood_delivery:
+   ALTER TABLE blood_delivery  ADD COLUMN blood_delivery_Man_name varchar(30);
+   
+   
+##Add multiple attributes/column:
+  
+   1.doctor table:
+     ALTER TABLE doctor
+     ADD COLUMN Salary int,
+     ADD COLUMN doctor_email varchar(30);
+  
+   2.donor table:
+      ALTER TABLE donor
+      ADD COLUMN donor_country varchar(30),
+      ADD COLUMN donor_email varchar(30);
+
+   3.blood_bank table:
+   ALTER TABLE blood_bank
+    ADD COLUMN bloodb_adderss varchar(30),
+   ADD COLUMN bloodb_positioin varchar(30);
+ 
+ 
+##DROP single attributes/column:
+
+
+ 1.patient table:
+   ALTER TABLE patient DROP COLUMN patient_wight;
+ 
+ 2.blood_delivery:
+  ALTER TABLE blood_delivery DROP COLUMN blood_delivery_Man_name;
+
+
+
+ ##DROP multiple attributes/column:
+ 
+ 1.doctor table:
+   ALTER TABLE doctor
+   DROP COLUMN gender,
+  
+ 2.donor table:
+   ALTER TABLE donor
+   DROP COLUMN donor_age,
+   DROP COLUMN donor_gender;
+	
+ 3.blood_bank table:
+    ALTER TABLE blood_bank
+    DROP COLUMN bd_age,
+    DROP COLUMN bloodb_address;
+	
+	
+ 4. blood table:
+     ALTER TABLE blood
+     DROP COLUMN blood_type,
+     DROP COLUMN blood_wight;
+	 
+ 
+2*Updating data using MySQL UPDATE statement*
+ 
+##UPDATE a column single value:
+ 
+ 1.doctor table:
+   UPDATE doctor
+   SET doctor_name='ripa'
+   WHERE doctor_id=1;
+
+
+ 2.donor table:
+  UPDATE donor
+  SET donor_name='RIPA BAIDYA'
+  WHERE donor_id=01;
+
+ 
+ 3.patient table:
+  UPDATE patient
+  SET patient_name='ciRIPA'
+  WHERE patient_id=21103;
+
+ 
+ 
+##UPDATE a multiple columns single value:
+ 
+ 1.doctor table:
+    UPDATE doctor
+   SET doctor_name='ripa',doctor_pho=01345675777
+   WHERE doctor_id=1;
+ 
+ 2.donor table:
+   UPDATE donor
+   SET donor_name='RIPA BAIDYA',donor_pho=01547869898
+   WHERE donor_id=01;
+
+ 
+ 3.blood_bank table:
+  UPDATE blood_bank
+  SET bloodb_name='DHAKA',bloodb_adderss='JOHIRPUR'
+  WHERE bloodb_id=100;
+ 
+ 4.patient table:
+  UPDATE patient
+  SET patient_name='ciRIPA',patient_Phone=01726118422
+  WHERE patient_id=21103;
+ 
+ 
